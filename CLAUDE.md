@@ -9,7 +9,8 @@ The Homebrew tap for [say-hi](https://github.com/ivylikethevine/say-hi).
 --online`, `brew install --build-from-source`, `brew test`, and
   `brew uninstall` on macOS and Linux, and a `lint` job: shellcheck over the
   scripts, actionlint, `.github/scripts/lint_workflows.sh` and zizmor over the
-  workflows, with the tools pinned in `.github/actions/setup-tool/tools.txt`.
+  workflows, and `.claude/plan-scan` over any committed plan or agent rule,
+  with the tools pinned in `.github/actions/setup-tool/tools.txt`.
   The brew jobs wait on `lint`, and run only when the formula, a `*.sh` or
   `ci.yml` changed, or on a dispatch.
 - `.github/workflows/drift.yml` runs weekly: `.github/scripts/formula_drift.sh`
