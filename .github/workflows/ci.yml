@@ -95,9 +95,9 @@ jobs:
   # The repo's own tooling: shellcheck over the scripts (.shellcheckrc),
   # actionlint (which shells out to the same shellcheck for run: blocks),
   # lint_workflows.sh's conventions (timeouts, checkout credentials,
-  # permissions, SHA pins, harden-runner first) and zizmor (.github/zizmor.yml).
-  # Each tool runs even when an earlier one failed, so one run shows every
-  # finding.
+  # permissions, SHA pins, harden-runner first), zizmor (.github/zizmor.yml)
+  # and .claude/plan-scan over any committed plan or agent rule. Each tool runs
+  # even when an earlier one failed, so one run shows every finding.
   lint:
     name: lint (shellcheck, actionlint, zizmor)
     if: github.event.pull_request.draft != true
@@ -132,7 +132,7 @@ jobs:
 
       - uses: ./.github/actions/setup-tools
         with:
-          tools: shellcheck actionlint zizmor
+          tools: shellcheck actionlint zizmor rg
 
       - id: shellcheck
         name: Lint the scripts
@@ -156,8 +156,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: zizmor --no-progress .
 
+      # Plans (docs/plans/) and agent rules (.claude/rules/), for a developer's
+      # paths, addresses and names: both are public once merged, and the scan
+      # passes while the tap has neither. It blocks the login it runs as, which
+      # here is a word a plan about CI spells, so the allow file excuses it.
+      # Secrets are not checked: gitleaks is not among this tap's pinned tools.
+      - id: plan-scan
+        name: Scan the plans and agent rules
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/plan-scan"
+          printf 'runner\n' >"$RUNNER_TEMP/plan-scan/allow"
+          PLAN_SCAN_DIR="$RUNNER_TEMP/plan-scan" .claude/plan-scan
+
       - name: Fail if any found something
-        if: steps.shellcheck.outcome == 'failure' || steps.actionlint.outcome == 'failure' || steps.lint-workflows.outcome == 'failure' || steps.zizmor.outcome == 'failure'
+        if: steps.shellcheck.outcome == 'failure' || steps.actionlint.outcome == 'failure' || steps.lint-workflows.outcome == 'failure' || steps.zizmor.outcome == 'failure' || steps.plan-scan.outcome == 'failure'
         run: exit 1
 
   # One stable check name for branch protection, whatever the matrix holds.
