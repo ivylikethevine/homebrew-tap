@@ -13,6 +13,9 @@ The Homebrew tap for [say-hi](https://github.com/ivylikethevine/say-hi).
   with the tools pinned in `.github/actions/setup-tool/tools.txt`.
   The brew jobs wait on `lint`, and run only when the formula, a `*.sh` or
   `ci.yml` changed, or on a dispatch.
+- `.github/scripts/check.sh --fast` runs the `lint` job's checks locally over
+  the files changed since the last push, and over every file with no argument;
+  zizmor runs offline there, and `brew style` stays CI's.
 - `.github/workflows/drift.yml` runs weekly: `.github/scripts/formula_drift.sh`
   compares the formula's `url` version with say-hi's latest release, and a
   mismatch upserts one `formula-drift` issue via
