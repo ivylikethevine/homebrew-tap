@@ -10,7 +10,8 @@ set -euo pipefail
 dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 net=tap-demo
 
-function down() {
+function down()
+{
   local ids
   ids="$(docker ps -aq --filter label=tap.demo=1)"
   # shellcheck disable=SC2086 # a list of container IDs
@@ -18,7 +19,8 @@ function down() {
   docker network rm "${net}" >/dev/null 2>&1 || true
 }
 
-function up() {
+function up()
+{
   local key i
   down
   # the Dockerfiles copy nothing, so neither build sends a context
