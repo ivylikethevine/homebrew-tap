@@ -8,8 +8,8 @@ class SayHi < Formula
   # keep the "sshrc supercharged" phrasing, which no linter of theirs objects to
   desc "Your shell config, on every host you say hi to - sshrc supercharged"
   homepage "https://github.com/ivylikethevine/say-hi"
-  url "https://github.com/ivylikethevine/say-hi/releases/download/v0.8.9/say-hi-0.8.9.tar.gz"
-  sha256 "90a33e08a35f9b1ba5fad8517fb8447e8915643cbb6bc386d14037f994749796"
+  url "https://github.com/ivylikethevine/say-hi/releases/download/v0.9.0/say-hi-0.9.0.tar.gz"
+  sha256 "22bbf36c867328c5dc7679aaf19530a2b01739e1e4470c2b087ba132540dcaa7"
   license "MIT"
   head "https://github.com/ivylikethevine/say-hi.git", branch: "main"
 
