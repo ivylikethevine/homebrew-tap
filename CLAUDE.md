@@ -10,7 +10,8 @@ The Homebrew tap for [say-hi](https://github.com/ivylikethevine/say-hi).
   `brew uninstall` on macOS and Linux, and a `lint` job: shellcheck over the
   scripts, actionlint, `.github/scripts/lint_workflows.sh` and zizmor over the
   workflows, and `.claude/plan-scan` over any committed plan or agent rule,
-  with the tools pinned in `.github/actions/setup-tool/tools.txt`.
+  with the tools `.config/mise/mise.lock` pins, installed by
+  `.github/actions/setup-tools` (`mise install` locally).
   The brew jobs wait on `lint`, and run only when the formula, a `*.sh` or
   `ci.yml` changed, or on a dispatch.
 - `.github/scripts/check.sh --fast` runs the `lint` job's checks locally over
@@ -27,9 +28,10 @@ The Homebrew tap for [say-hi](https://github.com/ivylikethevine/say-hi).
   in audit mode except tool-versions.yml's block and the macOS leg of
   ci.yml's `test`.
 - `.github/workflows/tool-versions.yml` runs weekly:
-  `.github/scripts/check_tool_versions.sh` reports each action SHA and
-  `tools.txt` pin behind upstream in one tracking issue. Dependabot opens no version-update PR; every
-  bump is a hand edit.
+  `.github/scripts/check_tool_versions.sh` reports each action SHA behind
+  upstream in one tracking issue. Dependabot opens no version-update PR; an
+  action bump is a hand edit, and the lint tools' lock arrives with
+  ci-shared's sync.
 - `docs/tapes/demo.tape` renders the README's `docs/tapes/demo.gif` on the containers
   `docs/tapes/fixtures.sh` brings up; the render is a hand step.
 - PRs are squash-merged.
