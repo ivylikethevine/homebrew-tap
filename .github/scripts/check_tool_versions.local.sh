@@ -3,7 +3,7 @@
 # section runs (its header has the contract). Not run on its own.
 #
 # The action SHAs are checked; the lint tools are .config/mise/mise.lock's,
-# which ci-shared bumps; no image is pinned and no manifest is locked.
+# which the shared-file sync bumps; no image is pinned and no manifest is locked.
 # Formula/say-hi.rb follows say-hi's releases, which drift.yml checks.
 
 # shellcheck disable=SC2034 # read by check_tool_versions.sh

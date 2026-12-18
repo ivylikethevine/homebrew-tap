@@ -31,7 +31,7 @@ The Homebrew tap for [say-hi](https://github.com/ivylikethevine/say-hi).
   `.github/scripts/check_tool_versions.sh` reports each action SHA behind
   upstream in one tracking issue. Dependabot opens no version-update PR; an
   action bump is a hand edit, and the lint tools' lock arrives with
-  ci-shared's sync.
+  the shared-file sync.
 - `docs/tapes/demo.tape` renders the README's `docs/tapes/demo.gif` on the containers
   `docs/tapes/fixtures.sh` brings up; the render is a hand step.
 - PRs are squash-merged.
