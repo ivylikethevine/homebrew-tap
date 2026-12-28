@@ -110,9 +110,18 @@ jobs:
     outputs:
       brew: ${{ steps.filter.outputs.brew || 'true' }}
     steps:
+      # block: the checkout, the API the paths filter and zizmor's online
+      # audits read, the cache service, and the pinned tools' release
+      # downloads.
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            results-receiver.actions.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            objects.githubusercontent.com:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -182,9 +191,10 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
+      # block, with no host allowed: the step only reads the jobs' results.
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
 
       - name: Fail unless every job passed or skipped
         env:

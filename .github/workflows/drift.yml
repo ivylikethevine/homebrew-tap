@@ -41,10 +41,14 @@ jobs:
     env:
       SAY_HI_REPO: ${{ github.repository_owner }}/say-hi
     steps:
-      # audit mode: records egress without blocking it (no allowlist yet)
+      # block: the checkout, and the API say-hi's latest release is read and
+      # the tracking issue written through.
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
